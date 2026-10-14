@@ -25,7 +25,6 @@
                     <img src="./img/paulinsan.jpeg" alt="Foto de Paulo Santos, Study Full Stack Developer" width="250" height="250"/><br>
                     <figcaption>Paulo Santos</figcaption>
                 </figure>
-            
                 <div class="sobre-texto">
                     <p>Sou um estudante full stack</p>
                     <a href="#projetos" class="botao">Meus projetos</a>
@@ -33,9 +32,54 @@
             </div>
         </section>
     
-        <section id="projetos" class="projetos"></section>
+        <section id="projetos" class="projects">
+            <h2>Meus Projetos</h2>
+            <div class="projects-list">
+                <div class="project-item">
+                    <h3>Projeto 1 - Quiz</h3>
+                    <p>info projeto</p>
+                    <button type="button"><a href="https://github.com/paulinsan/Estudo-Front-Web" target="_blank">Ver projeto</a></button>
+                </div>
+                <div class="project-item">
+                    <h3>Projeto 2 - Pedra, Papel e Tesoura - CLI </h3>
+                    <p>info projeto</p> 
+                    <button type="button"><a href="https://github.com/paulinsan/python-rock-paper-scissors-cli" target="_blank">Ver projeto</a></button>
+                </div>
+            </div>
+        </section>
+        <section id="contato" class="contact">
+            <div class="container">
+                <h2>Entre em contato</h2>
+                <p>Preencha o formulário abaixo e entrarei em contato em breve.</p>
+                <form>
+                    <fieldset>
+                        <legend>Formulário de contato</legend>
+                        <label for="nome">Nome completo:</label><br>
+                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required><br><br>
+                        <label for="email">Email:</label><br>
+                        <input type="email" id="email" name="email" placeholder="Ex: seu-nome@email.com" required><br><br>
+                        <label for="telefone">Telefone: </label><br>
+                        <input type="tel" id="telefone" name="telefone" pattern="[0-9]{2}-[0-9]{4,5}-[0-9]{4}" placeholder="Ex: (11) 98765-4321" required><br><br>
+                        <label for="mensagem">Sua mensagem aqui (máximo 500 caracteres)</label><br>
+                        <textarea id="mensagem" name="mensagem" rows="4" cols="50" placeholder="Digite sua mensagem"></textarea><br><br>
+                        <button type="submit">Enviar sua mensagem</button>
+                    </fieldset>
+                </form>
+            </div>
+        </section>
     </main>
-
-    
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Paulo Santos. Todos os direitos reservados.</p>
+            <address>
+                <p>
+                    Entre em contato:
+                    <a href="mailto:paulohsantos019@gmail.com">
+                    paulohsantos019@gmail.com
+                    </a>
+                </p>
+            </address>
+        </div>
+    </footer>
 </body>
 </html>
