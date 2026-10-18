@@ -1,8 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap');
-    color:whitesmoke;
-    color:dimgrey;
-
-
 
 * {
     margin: 0;
@@ -12,9 +8,13 @@
 
 header {
     background-color:dimgrey;
+    display: flex;
+    align-items: center;
     text-align: center;
+    flex-wrap: wrap;
     padding: 2rem;
     text-decoration: none;
+    border-bottom: 1px solid gainsboro;
 }
 
 body {
@@ -55,10 +55,14 @@ textarea {
 }
 
 button {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
     background-color: dimgray;
-    border: dimgray;
-    padding: 0.8rem;
-    border-radius: 5px;
-    cursor: pointer;
+    color: whitesmoke;
+    border: 1px solid transparent;
+    border-radius: black;
+    font-weight: 600;
+    text-align: center;
     text-decoration: none;
+    cursor: pointer;
 }
