@@ -66,3 +66,22 @@ button {
     text-decoration: none;
     cursor: pointer;
 }
+
+img {
+    width: 5rem;
+    border-radius: 5px;
+}
+
+footer {
+    background-color: dimgrey;
+    color: whitesmoke;
+    text-align: center;
+    padding: 1rem;
+    border-top: 1px solid gainsboro;
+}
+
+details {
+    border: 2px solid dimgray;
+    border-radius: 5px;
+    padding: 1rem;
+}
