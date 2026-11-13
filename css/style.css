@@ -218,7 +218,7 @@ a:hover {
 .cargo {
   margin: 0 0 1rem;
   font-size: 1.2rem;
-  color: var(--cor-texto-suave);
+  color: var(--cor-destaque);
 }
 
 .resumo {
