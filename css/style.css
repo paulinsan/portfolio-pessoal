@@ -6,14 +6,14 @@
 
 :root {
   /* ALTERE (opcional): cores do site */
-  --cor-fundo: #FAF8F5;       /* fundo principal (off-white) */
-  --cor-fundo-alt: #EFEAE2;   /* fundo das secoes alternadas */
-  --cor-texto: #2E2E2E;       /* texto principal */
-  --cor-texto-suave: #5C5C5C; /* textos secundarios */
-  --cor-principal: #1E3A5F;   /* azul-marinho: titulos, topo e rodape */
-  --cor-destaque: #A0522D;    /* terracota: botoes e detalhes */
-  --cor-clara: #E8C9A0;       /* areia: detalhes sobre o azul */
-  --cor-branca: #FFFFFF;
+  --cor-fundo: #0D1117;       /* fundo principal (off-white) */
+  --cor-fundo-alt: #161B22;   /* fundo das secoes alternadas */
+  --cor-texto: #AEB6C2;       /* texto principal */
+  --cor-texto-suave: #687483; /* textos secundarios */
+  --cor-principal: #D97736;   /* azul-marinho: titulos, topo e rodape */
+  --cor-destaque: #F0B45A;    /* terracota: botoes e detalhes */
+  --cor-clara: #252D38;       /* areia: detalhes sobre o azul */
+  --cor-branca: #F0F2F5;
 
   --fonte: "Segoe UI", Roboto, Arial, sans-serif;
   --largura-max: 1000px;
@@ -201,7 +201,7 @@ a:hover {
   height: 220px;
   object-fit: cover;
   border-radius: 50%;
-  border: 6px solid var(--cor-clara);
+  border: 6px solid var(--cor-destaque);
 }
 
 .saudacao {
