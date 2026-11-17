@@ -25,3 +25,38 @@ linksDoMenu.forEach(function (link) {
 // ----- Ano atual no rodape -----
 const ano = document.querySelector("#ano");
 ano.textContent = new Date().getFullYear();
+
+// Localiza o botão de alteração de idioma.
+const btnIdioma = document.getElementById("btnIdioma");
+
+// Localiza todos os elementos que possuem traduções.
+const elementosTraduziveis = document.querySelectorAll("[data-pt][data-en]");
+
+// Define o idioma inicial da página.
+let idiomaAtual = "pt";
+
+
+// Função responsável por alterar o idioma.
+function alterarIdioma() {
+
+    // Alterna entre português e inglês.
+    idiomaAtual = idiomaAtual === "pt" ? "en" : "pt";
+
+    // Percorre todos os elementos que possuem tradução.
+    elementosTraduziveis.forEach(elemento => {
+
+        // Obtém o texto correspondente ao idioma selecionado.
+        elemento.textContent = elemento.getAttribute(`data-${idiomaAtual}`);
+
+    });
+
+    // Atualiza o texto do botão.
+    btnIdioma.textContent = idiomaAtual === "pt" ? "EN" : "PT";
+
+    // Atualiza o idioma principal do documento HTML.
+    document.documentElement.lang = idiomaAtual;
+}
+
+
+// Executa a função quando o botão é clicado.
+btnIdioma.addEventListener("click", alterarIdioma);

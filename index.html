@@ -26,12 +26,15 @@
 
       <nav aria-label="Principal">
         <ul class="menu" id="menu">
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#formacao">Formação</a></li>
-          <li><a href="#habilidades">Habilidades</a></li>
-          <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a></li>
+          <li><a href="#formacao" data-pt="Formacao" data-en=Training>Formação</a></li>
+          <li><a href="#habilidades" data-pt="Habilidades" data-en=Skills>Habilidades</a></li>
+          <li><a href="#projetos" data-pt="Projetos" data-en="Projects">Projetos</a></li>
+          <li><a href="#contato" data-pt="Contato" data-en="Contact">Contato</a></li>
         </ul>
+        <button id="btnIdioma" type="button">
+            EN
+        </button>
       </nav>
     </div>
   </header>
@@ -41,17 +44,40 @@
       <div class="container apresentacao-conteudo">
         <img class="foto" src="img/foto-perfil.jpg" alt="Foto de Paulo Santos" width="220" height="220">
         <div>
-          <p class="saudacao">Olá, eu sou Paulo!</p>
+          <p class="saudacao" data-pt="Olá, eu sou o Paulo" data-en="Hello, I’m Paulo">Olá, eu sou o Paulo!</p>
           <h1>Paulo Santos</h1>
-          <p class="cargo">Desenvolvedor Full Stack em formação</p>
-          <p class="resumo">
-            Estudante de ADS, gosto de tecnologia, programação e de aprender a
+          <p class="cargo" data-pt="Desenvolvedor Full Stack em formação" data-en="Full Stack Developer in training">Desenvolvedor Full Stack em formação</p>
+          <p class="resumo" 
+            data-pt="Estudante de Análise e Desenvolvimento de Sistemas, gosto de tecnologia e programação, e de aprender a
+            desenvolver soluções para diferentes desafios." 
+            data-en="A student of Systems Analysis and Development, I have a passion for technology and programming, and I enjoy learning how to develop solutions for various challenges."
+          >
+            Estudante de Análise e Desenvolvimento de Sistemas, gosto de tecnologia e programação, e de aprender a
             desenvolver soluções para diferentes desafios.
           </p>
           <div class="botoes">
-            <a class="botao" href="#projetos">Ver projetos</a>
-            <a class="botao botao-secundario" href="#contato">Entrar em contato</a>
-            <a class="botao botao-secundario" href="docs/curriculo.pdf" download>Baixar currículo</a>
+            <a class="botao" 
+              href="#projetos"
+              data-pt="Ver projetos"
+              data-en="View projects"
+            >
+              Ver projetos
+            </a>
+            <a class="botao botao-secundario" 
+              href="#contato"
+              data-pt="Entrar em contato"
+              data-en="Get in touch"
+            >
+              Entrar em contato
+            </a>
+            <a class="botao botao-secundario" 
+              href="docs/curriculo.pdf" 
+              data-pt="Baixar currículo"
+              data-en="Download resume"
+              download
+            >
+              Baixar currículo
+            </a>
           </div>
         </div>
       </div>
@@ -60,14 +86,23 @@
     <!-- ========== SOBRE MIM ========== -->
     <section class="secao" id="sobre">
       <div class="container">
-        <h2>Sobre mim</h2>
-        <p>
+        <h2 data-pt="Sobre mim" data-en="About Me">Sobre mim</h2>
+        <p
+          data-pt="Sou estudante de ADS e meu interesse por tecnologia me levou a buscar conhecimentos em programação e desenvolvimento de software. Gosto especialmente de trabalhar com lógica de programação e entender como transformar ideias em soluções que possam resolver problemas do dia a dia."
+          data-en="I am an ADS student, and my interest in technology has led me to seek knowledge in programming and software development. I particularly enjoy working with programming logic and understanding how to turn ideas into solutions that can solve everyday problems."
+        >
           Sou estudante de ADS e meu interesse por tecnologia me levou a buscar conhecimentos em programação e desenvolvimento de software. Gosto especialmente de trabalhar com lógica de programação e entender como transformar ideias em soluções que possam resolver problemas do dia a dia.
         </p>
-        <p>
-            Durante minha formação, venho estudando Python, C, SQL, HTML, CSS e JavaScript, além de utilizar Git, GitHub e Figma. Também desenvolvo projetos pessoais para praticar o que aprendo, aprimorar minha lógica e ganhar experiência na criação de soluções.
+        <p
+          data-pt="Durante minha formação, venho estudando Python, C, SQL, HTML, CSS e JavaScript, além de utilizar Git, GitHub e Figma. Também desenvolvo projetos pessoais para praticar o que aprendo, aprimorar minha lógica e ganhar experiência na criação de soluções."
+          data-en="During my training, I have been studying Python, C, SQL, HTML, CSS, and JavaScript, as well as using Git, GitHub, and Figma. I also develop personal projects to practice what I learn, improve my logic, and gain experience in creating solutions."
+        >
+          Durante minha formação, venho estudando Python, C, SQL, HTML, CSS e JavaScript, além de utilizar Git, GitHub e Figma. Também desenvolvo projetos pessoais para praticar o que aprendo, aprimorar minha lógica e ganhar experiência na criação de soluções.
         </p>
-        <p>
+        <p
+          data-pt="Atualmente, busco uma oportunidade de estágio ou uma posição júnior na área de Tecnologia da Informação, especialmente em Desenvolvimento de Software, Desenvolvimento Web ou Análise de Sistemas."
+          data-en="Currently, I am seeking an internship opportunity or a junior position in the Information Technology field, particularly in Software Development, Web Development, or Systems Analysis."
+        >
           Atualmente, busco uma oportunidade de estágio ou uma posição júnior na área de Tecnologia da Informação, especialmente em Desenvolvimento de Software, Desenvolvimento Web ou Análise de Sistemas.
         </p>
       </div>
