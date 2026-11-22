@@ -60,3 +60,46 @@ function alterarIdioma() {
 
 // Executa a função quando o botão é clicado.
 btnIdioma.addEventListener("click", alterarIdioma);
+
+
+/* ---------- Animação ao rolar a página ---------- */
+
+// Seleciona todas as seções principais do portfólio
+const secoesPortfolio = document.querySelectorAll("main > section");
+
+// Verifica se o navegador permite animações de movimento
+const movimentoReduzido = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+// Verifica se o navegador suporta IntersectionObserver
+if ("IntersectionObserver" in window && !movimentoReduzido) {
+
+    // Ativa os estilos de animação
+    document.body.classList.add("com-reveal");
+
+    // Observa quando as seções entram na tela
+    const observador = new IntersectionObserver((entradas, observer) => {
+
+        entradas.forEach(entrada => {
+
+            // Verifica se a seção está visível
+            if (entrada.isIntersecting) {
+
+                // Adiciona a classe que inicia a animação
+                entrada.target.classList.add("visivel");
+
+                // Para de observar a seção depois da animação
+                observer.unobserve(entrada.target);
+            }
+        });
+
+    }, {
+        threshold: 0.05
+    });
+
+    // Adiciona todas as seções ao observador
+    secoesPortfolio.forEach(secao => {
+        observador.observe(secao);
+    });
+}

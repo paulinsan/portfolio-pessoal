@@ -781,3 +781,29 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* ---------- Transição entre seções ---------- */
+
+.com-reveal main > section {
+    opacity: 0;
+    transform: translateY(18px);
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s ease;
+}
+
+.com-reveal main > section.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Respeita a preferência por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    .com-reveal main > section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
