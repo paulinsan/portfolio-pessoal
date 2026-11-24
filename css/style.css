@@ -51,9 +51,7 @@ img {
   height: auto;
 }
 
-h1,
-h2,
-h3 {
+h1, h2, h3 {
   color: var(--cor-principal);
   line-height: 1.2;
 }
