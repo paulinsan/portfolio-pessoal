@@ -157,3 +157,53 @@ if ("IntersectionObserver" in window && !movimentoReduzido) {
 
 })();
 
+
+/* ---------- Alternância entre tema escuro e claro ---------- */
+
+// Recupera o tema salvo no navegador
+const temaSalvo = localStorage.getItem("tema");
+
+// Define o tema inicial
+let temaAtual = temaSalvo === "claro" ? "claro" : "escuro";
+
+// Seleciona o botão
+const btnTema = document.getElementById("btnTema");
+
+// Aplica o tema na página
+function aplicarTema() {
+
+    // Define o atributo no elemento HTML
+    document.documentElement.setAttribute("data-tema", temaAtual);
+
+    // Atualiza o ícone do botão
+    btnTema.textContent = temaAtual === "escuro" ? "☀️" : "🌙";
+
+    // Atualiza a descrição para acessibilidade
+    btnTema.setAttribute(
+        "aria-label",
+        temaAtual === "escuro"
+            ? "Ativar tema claro"
+            : "Ativar tema escuro"
+    );
+
+    // Atualiza o estado do botão
+    btnTema.setAttribute(
+        "aria-pressed",
+        temaAtual === "claro"
+    );
+
+    // Salva a preferência do visitante
+    localStorage.setItem("tema", temaAtual);
+}
+
+// Aplica o tema ao carregar a página
+aplicarTema();
+
+// Alterna entre os temas ao clicar
+btnTema.addEventListener("click", () => {
+
+    temaAtual = temaAtual === "escuro" ? "claro" : "escuro";
+
+    aplicarTema();
+
+});

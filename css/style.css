@@ -21,10 +21,66 @@
   --cor-branca: #F0F2F5;         /* Texto claro */
   --cor-borda: rgba(174, 182, 194, 0.14);
   --cor-selecao: rgba(240, 180, 90, 0.22);
+  --cor-texto-invertido: #F0F2F5;
 
   --fonte: "Cabin", sans-serif;
   --largura-max: 1000px;
   --raio: 8px;
+}
+
+/* ---------- Tema claro ---------- */
+
+:root[data-tema="claro"] {
+    --cor-fundo: #DDE3EA;
+    --cor-fundo-alt: #D3DAE3;
+    --cor-superficie: #E8EDF3;
+    --cor-texto: #293544;
+    --cor-texto-suave: #657386;
+    --cor-texto-invertido: #F0F2F5;
+    --cor-principal: #B85C2A;
+    --cor-destaque: #9A641F;
+    --cor-clara: #C7D0DA;
+
+    /* Evita textos brancos sobre fundos claros */
+    --cor-branca: #293544;
+
+    --cor-borda: rgba(40, 52, 66, 0.18);
+    --cor-selecao: rgba(169, 104, 24, 0.16);
+}
+
+/* Cabeçalho no tema claro */
+:root[data-tema="claro"] .topo {
+    background-color: rgba(245, 247, 250, 0.92);
+}
+
+/* Texto do cabeçalho */
+:root[data-tema="claro"] .logo,
+:root[data-tema="claro"] .menu a,
+:root[data-tema="claro"] #btnIdioma,
+:root[data-tema="claro"] #btnTema {
+    color: var(--cor-texto);
+}
+
+/* Menu suspenso */
+:root[data-tema="claro"] .menu.aberto {
+    background-color: var(--cor-superficie);
+}
+
+/* Cartões */
+:root[data-tema="claro"] .item-formacao,
+:root[data-tema="claro"] .card-projeto {
+    background-color: var(--cor-superficie);
+}
+
+/* Rodapé */
+:root[data-tema="claro"] .rodape {
+    color: var(--cor-branca);
+}
+
+/* Links selecionados */
+:root[data-tema="claro"] .menu a.ativo {
+    color: var(--cor-principal);
+    background-color: rgba(185, 92, 42, 0.10);
 }
 
 
@@ -232,6 +288,24 @@ a:hover {
   background-color: var(--cor-destaque);
 }
 
+/* Botão de mudança de tema */
+#btnTema {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 6px 10px;
+    background: transparent;
+    color: var(--cor-branca);
+    border: 1px solid var(--cor-destaque);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#btnTema:hover {
+    background: var(--cor-destaque);
+    transform: translateY(-2px);
+}
 
 /* ---------- 5. Apresentação inicial ---------- */
 
@@ -715,4 +789,33 @@ main > section:nth-of-type(even) {
   .botao:hover {
     transform: none !important;
   }
+}
+
+/* ---------- 15. Efeito flutuante na navegação e idioma ---------- */
+
+/* Transição suave dos links */
+.menu a {
+    display: inline-flex;
+    transition: transform 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+.menu a:hover {
+    transform: translateY(-2px);
+}
+
+/* Transição suave do botão de idioma */
+#btnIdioma {
+    transition: transform 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+#btnIdioma:hover {
+    transform: translateY(-2px);
+}
+
+/* Também funciona na navegação por teclado */
+.menu a:focus-visible,
+#btnIdioma:focus-visible {
+    transform: translateY(-2px);
 }
