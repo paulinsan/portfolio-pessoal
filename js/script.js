@@ -103,3 +103,57 @@ if ("IntersectionObserver" in window && !movimentoReduzido) {
         observador.observe(secao);
     });
 }
+
+/* ---------- Destaque do menu selecionado ---------- */
+
+(() => {
+
+    // Seleciona o menu e seus links
+    const menuNavegacao = document.querySelector(".menu");
+    
+    if (!menuNavegacao) return;
+
+    const linksNavegacao = menuNavegacao.querySelectorAll("a[href^='#']");
+
+    // Marca o link correspondente à seção selecionada
+    function marcarLinkAtivo(hash) {
+
+        linksNavegacao.forEach(link => {
+
+            // Verifica se o link corresponde à seção selecionada
+            const selecionado = link.getAttribute("href") === hash;
+
+            // Adiciona ou remove a classe ativo
+            link.classList.toggle("ativo", selecionado);
+
+            // Atualiza a informação de acessibilidade
+            if (selecionado) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    }
+
+    // Identifica quando o visitante clica em um link
+    menuNavegacao.addEventListener("click", (evento) => {
+
+        const linkClicado = evento.target.closest("a[href^='#']");
+
+        if (!linkClicado) return;
+
+        marcarLinkAtivo(linkClicado.getAttribute("href"));
+    });
+
+    // Atualiza a seleção ao utilizar voltar ou avançar no navegador
+    window.addEventListener("hashchange", () => {
+        marcarLinkAtivo(window.location.hash);
+    });
+
+    // Verifica se a página já foi aberta em uma seção específica
+    if (window.location.hash) {
+        marcarLinkAtivo(window.location.hash);
+    }
+
+})();
+

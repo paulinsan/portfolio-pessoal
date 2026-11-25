@@ -4,6 +4,9 @@
    Para alterar as cores do site, edite :root.
    ============================================ */
 
+/* ---------- 0. Fonte externa ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap');
+
 /* ---------- 1. Variáveis ---------- */
 
 :root {
@@ -17,8 +20,9 @@
   --cor-clara: #252D38;          /* Tom complementar escuro */
   --cor-branca: #F0F2F5;         /* Texto claro */
   --cor-borda: rgba(174, 182, 194, 0.14);
+  --cor-selecao: rgba(240, 180, 90, 0.22);
 
-  --fonte: "Segoe UI", Roboto, Arial, sans-serif;
+  --fonte: "Cabin", sans-serif;
   --largura-max: 1000px;
   --raio: 8px;
 }
@@ -160,9 +164,10 @@ a:hover {
   min-width: 44px;
   min-height: 44px;
   color: var(--cor-branca);
+  font-weight: 500;
   font-size: 1.5rem;
   background: transparent;
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--cor-destaque);
   border-radius: var(--raio);
   cursor: pointer;
 }
@@ -197,13 +202,27 @@ a:hover {
   background-color: rgba(240, 180, 90, 0.08);
 }
 
+/* Link selecionado no menu */
+.menu a.ativo {
+    color: var(--cor-destaque);
+    background-color: transparent;
+    border: 1px solid var(--cor-destaque);
+}
+
+/* Transição ao passar o mouse no link selecionado */
+.menu a.ativo:hover {
+    color: var(--cor-branca);
+    background-color: var(--cor-selecao);
+}
+
 #btnIdioma {
-  padding: 8px 14px;
+  padding: 12px 14px;
   color: var(--cor-branca);
   font-weight: 700;
+  font-size: 0.9rem;
   background: transparent;
   border: 1px solid var(--cor-destaque);
-  border-radius: 6px;
+  border-radius: var(--raio);
   cursor: pointer;
   transition: color 0.25s ease, background-color 0.25s ease;
 }
@@ -596,18 +615,31 @@ main > section:nth-of-type(even) {
 
 /* ---------- 13. Responsividade ---------- */
 
+
 /* Celulares: menu suspenso abaixo do cabeçalho. */
 @media (max-width: 767px) {
+
   .logo {
     font-size: 1.05rem;
+    order: 0;
+    margin-right: auto;
   }
 
   .topo-conteudo {
     gap: 0.5rem;
   }
 
+  /* Botão de idioma */
   .topo nav {
     gap: 0.5rem;
+    order: 1;
+    flex: 0 0 auto;
+  }
+
+  /* Botão do menu */
+  .botao-menu {
+    order: 2;
+    flex: 0 0 auto;
   }
 
   .menu.aberto {
@@ -654,7 +686,6 @@ main > section:nth-of-type(even) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
 
 /* ---------- 14. Preferência por movimento reduzido ---------- */
 
