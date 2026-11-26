@@ -819,3 +819,111 @@ main > section:nth-of-type(even) {
 #btnIdioma:focus-visible {
     transform: translateY(-2px);
 }
+
+/* ---------- Habilidades ---------- */
+
+.grupo-habilidades {
+    margin-bottom: 2rem;
+}
+
+.grupo-habilidades h3 {
+    margin-bottom: 1rem;
+    color: var(--cor-branca);
+}
+
+.lista-habilidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.habilidade-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+
+    color: var(--cor-texto);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+/* Tamanho dos ícones */
+.habilidade-item i {
+    font-size: 1.6rem;
+}
+
+/* Efeito ao passar o mouse */
+.habilidade-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--cor-destaque);
+}
+
+/* Ícones da seção contato */
+.rotulo-contato i {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+}
+
+#btnTema i {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+#btnTema:hover i {
+    transform: rotate(20deg);
+}
+
+/* ---------- Botão flutuante "voltar ao topo" ---------- */
+
+.voltar-topo {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    font-size: 1.2rem;
+    color: var(--cor-fundo);
+    background-color: var(--cor-destaque);
+
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease,
+        background-color 0.2s ease;
+}
+
+/* Exibe o botão após rolar a página */
+.voltar-topo.visivel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Efeito ao passar o mouse */
+.voltar-topo:hover {
+    color: var(--cor-fundo);
+    background-color: var(--cor-clara);
+}

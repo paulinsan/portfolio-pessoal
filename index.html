@@ -9,6 +9,8 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/devicon/2.18.0/devicon.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
@@ -36,9 +38,9 @@
             EN
         </button>
         <button id="btnTema" type="button"
-                aria-label="Ativar tema claro"
-                aria-pressed="false">
-            ☀️
+            aria-label="Ativar tema claro"
+            aria-pressed="false">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
         </button>
       </nav>
     </div>
@@ -49,7 +51,7 @@
       <div class="container apresentacao-conteudo">
         <img class="foto" src="img/foto-perfil.jpg" alt="Foto de Paulo Santos" width="220" height="220">
         <div>
-          <p class="saudacao" data-pt="Olá, eu sou o Paulo" data-en="Hello, I’m Paulo">Olá, eu sou o Paulo!</p>
+          <p class="saudacao" data-pt="Olá, eu sou " data-en="Hello, I’m ">Olá, eu sou</p>
           <h1>Paulo Santos</h1>
           <p class="cargo" data-pt="Desenvolvedor Full Stack em formação" data-en="Full Stack Developer in training">Desenvolvedor Full Stack em formação</p>
           <p class="resumo" 
@@ -190,24 +192,68 @@
     </section>
 
     <!-- ========== HABILIDADES ========== -->
+
     <section class="secao" id="habilidades">
       <div class="container">
-        <h2 
-          data-pt="Habilidades" data-en="Skills"
-        >
-          Habilidades
-        </h2>
-        <ul class="lista-habilidades">
-          <li>HTML5</li>
-          <li>CSS3</li>
-          <li>JavaScript</li>
-          <li>Python</li>
-          <li>C</li>
-          <li>SQL</li>
-          <li>Git e GitHub</li>
-          <li>Figma</li>
-          <li data-pt="Inglês Básico" data-en="Basic English">Inglês Básico</li>
-        </ul>
+        <h2 data-pt="Habilidades" data-en="Skills">Habilidades</h2>
+        <!-- Linguagens e tecnologias -->
+        <div class="grupo-habilidades">
+            <h3 data-pt="Linguagens e tecnologias" data-en="Languages and technologies">Linguagens e tecnologias</h3>
+            <div class="lista-habilidades">
+                <div class="habilidade-item">
+                  <i class="devicon-python-plain" aria-hidden="true"></i>
+                  <span>Python</span>
+                </div>
+                <div class="habilidade-item">
+                    <i class="devicon-c-original" aria-hidden="true"></i>
+                    <span>C</span>
+                </div>
+                <div class="habilidade-item">
+                    <i class="devicon-mysql-plain" aria-hidden="true"></i>
+                    <span>SQL / MySQL</span>
+                </div>
+                <div class="habilidade-item">
+                    <i class="devicon-html5-plain" aria-hidden="true"></i>
+                    <span>HTML</span>
+                </div>
+                <div class="habilidade-item">
+                    <i class="devicon-css3-plain" aria-hidden="true"></i>
+                    <span>CSS</span>
+                </div>
+                <div class="habilidade-item">
+                    <i class="devicon-javascript-plain" aria-hidden="true"></i>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+        </div>
+        <!-- Ferramentas -->
+        <div class="grupo-habilidades">
+            <h3 data-pt="Ferramentas" data-en="Tools">Ferramentas</h3>
+            <div class="lista-habilidades">
+                <div class="habilidade-item">
+                    <i class="devicon-git-plain" aria-hidden="true"></i>
+                    <span>Git</span>
+                </div>
+                <div class="habilidade-item">
+                    <i class="devicon-github-original" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                </div>
+                <div class="habilidade-item">
+                    <i class="devicon-figma-plain" aria-hidden="true"></i>
+                    <span>Figma</span>
+                </div>
+            </div>
+        </div>
+        <!-- Idiomas -->
+        <div class="grupo-habilidades">
+            <h3 data-pt="Idiomas" data-en="Languages">Idiomas</h3>
+            <div class="lista-habilidades">
+                <div class="habilidade-item">
+                    <i class="fa-solid fa-language" aria-hidden="true"></i>
+                    <span data-pt="Inglês Básico" data-en="Basic English">Inglês Básico</span>
+                </div>
+            </div>
+        </div>
       </div>
     </section>
 
@@ -242,7 +288,10 @@
                 Jogo de Pedra, Papel ou Tesoura em Python para praticar conceitos fundamentais de programação, organização de código e criação de uma aplicação interativa executada no terminal.
               </p>
               <ul class="tecnologias">
-                <li>Python</li>
+                <li>
+                  <i class="devicon-python-plain" aria-hidden="true"></i>
+                  <span>Python</span>
+                </li>
                 <li data-pt="Random (Biblioteca Py)" data-en="Random (Py Library)">Random (Bilioteca Py)</li>
                 <li>Terminal</li>
               </ul>
@@ -270,8 +319,14 @@
                 Site quiz interativo para programadores aborda conceitos básicos de programação e desenvolvimento web, permitindo explorar diferentes elementos HTML para estruturar perguntas e organizar informações.
               </p>
               <ul class="tecnologias">
-                <li>HTML</li>
-                <li>CSS</li>
+                <li>
+                  <i class="devicon-html5-plain" aria-hidden="true"></i>
+                  <span>HTML</span>
+                </li>
+                <li>
+                  <i class="devicon-css3-plain" aria-hidden="true"></i>
+                  <span>CSS</span>
+                </li>
                 <li>Flexbox</li>
               </ul>
               <div class="links-projeto">
@@ -295,7 +350,10 @@
                 Este projeto consiste em uma versão gráfica do clássico jogo Pedra, Papel ou Tesoura, o objetivo é praticar conceitos de programação, organização de código, criação de interfaces gráficas e separação de responsabilidades entre arquivos.
               </p>
               <ul class="tecnologias">
-                <li>Python</li>
+                <li>
+                  <i class="devicon-python-plain" aria-hidden="true"></i>
+                  <span>Python</span>
+                </li>
                 <li data-pt="Tkinter (Biblioteca Py)" data-en="Tkinter (Py Library)">Tkinter (Biblioteca Py)</li>
                 <li data-pt="Pillow (Biblioteca Py)" data-en="Pillow (Py Library)">Pillow (Biblioteca Py)</li>
                 <li data-pt="Random (Biblioteca Py)" data-en="Random (Py Library)">Random (Bilioteca Py)</li>
@@ -312,53 +370,77 @@
 
     <!-- ========== CONTATO ========== -->
     <section class="secao" id="contato">
-      <div class="container">
+    <div class="container">
         <h2 data-pt="Contato" data-en="Contact">Contato</h2>
+
         <p
-          data-pt="Estou aberto a oportunidades de estágio e primeiro emprego. Fale comigo:"
-          data-en="I am open to internship and entry-level job opportunities. Get in touch with me:"
+            data-pt="Estou aberto a oportunidades de estágio e primeiro emprego. Fale comigo:"
+            data-en="I am open to internship and entry-level job opportunities. Get in touch with me:"
         >
-          Estou aberto a oportunidades de estágio e primeiro emprego. Fale comigo:
+            Estou aberto a oportunidades de estágio e primeiro emprego. Fale comigo:
         </p>
+
         <ul class="lista-contato">
-          <li>
-            <span class="rotulo-contato">E-mail</span>
-            <a href="mailto:paulohsantos019@gmail.com" target="_blank" rel="noopener noreferrer">paulohsantos019@gmail.com</a>
-          </li>
-          <li>
-            <span class="rotulo-contato">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/pauloh-santos019" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/pauloh-santos019</a>
-          </li>
-          <li>
-            <span class="rotulo-contato">GitHub</span>
-            <a href="https://github.com/paulinsan" target="_blank" rel="noopener noreferrer">https://github.com/paulinsan</a>
-          </li>
+            <li>
+                <span class="rotulo-contato">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    E-mail
+                </span>
+                <a href="mailto:paulohsantos019@gmail.com">
+                    paulohsantos019@gmail.com
+                </a>
+            </li>
+
+            <li>
+                <span class="rotulo-contato">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                    LinkedIn
+                </span>
+                <a href="https://www.linkedin.com/in/pauloh-santos019" target="_blank" rel="noopener noreferrer">
+                    https://www.linkedin.com/in/pauloh-santos019
+                </a>
+            </li>
+
+            <li>
+                <span class="rotulo-contato">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    GitHub
+                </span>
+                <a href="https://github.com/paulinsan" target="_blank" rel="noopener noreferrer">
+                    https://github.com/paulinsan
+                </a>
+            </li>
         </ul>
-      </div>
-    </section>
+    </div>
+  </section>
 
   </main>
 
   <!-- ========== RODAPE ========== -->
   <footer class="rodape">
     <div class="container">
-        <p>
-            © <span id="ano"></span> Paulo Santos.
-            <span
-                data-pt="Feito com HTML, CSS e JavaScript." data-en="Made with HTML, CSS and JavaScript."
-            >
-                Feito com HTML, CSS e JavaScript.
-            </span>
-        </p>
-        <p>
-            <a
-                href="#inicio" data-pt="Voltar ao topo" data-en="Back to top"
-            >
-                Voltar ao topo
-            </a>
-        </p>
+      <p>
+          © <span id="ano"></span> Paulo Santos.
+
+        <span data-pt="Feito com" data-en="Made with">
+          Feito com
+        </span>
+
+        <i class="devicon-html5-plain colored" title="HTML5"></i>
+        <span>HTML</span>
+
+        <i class="devicon-css3-plain colored" title="CSS3"></i>
+        <span>CSS</span>
+
+        <i class="devicon-javascript-plain colored" title="JavaScript"></i>
+        <span>JavaScript</span>
+      </p>
     </div>
   </footer>
+
+  <a class="voltar-topo" href="#inicio" aria-label="Voltar ao topo">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </a>
 
 </body>
 </html>

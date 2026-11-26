@@ -176,7 +176,11 @@ function aplicarTema() {
     document.documentElement.setAttribute("data-tema", temaAtual);
 
     // Atualiza o ícone do botão
-    btnTema.textContent = temaAtual === "escuro" ? "☀️" : "🌙";
+    const iconeTema = btnTema.querySelector("i");
+
+    iconeTema.className = temaAtual === "escuro"
+        ? "fa-solid fa-sun"
+        : "fa-solid fa-moon";
 
     // Atualiza a descrição para acessibilidade
     btnTema.setAttribute(
@@ -207,3 +211,25 @@ btnTema.addEventListener("click", () => {
     aplicarTema();
 
 });
+
+/* ---------- Botão flutuante "voltar ao topo" ---------- */
+
+// Seleciona o botão
+const btnVoltarTopo = document.querySelector(".voltar-topo");
+
+// Verifica a posição da página
+function verificarRolagem() {
+
+    if (window.scrollY > 300) {
+        btnVoltarTopo.classList.add("visivel");
+    } else {
+        btnVoltarTopo.classList.remove("visivel");
+    }
+
+}
+
+// Verifica a rolagem da página
+window.addEventListener("scroll", verificarRolagem);
+
+// Verifica a posição inicial ao carregar a página
+verificarRolagem();
