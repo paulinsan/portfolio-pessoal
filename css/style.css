@@ -10,9 +10,9 @@
 /* ---------- 1. Variáveis ---------- */
 
 :root {
-  --cor-fundo: #0D1117;          /* Fundo principal */
-  --cor-fundo-alt: #161B22;      /* Fundo das seções alternadas */
-  --cor-superficie: #111923;     /* Fundo dos cartões */
+  --cor-fundo: #0B0F14;          /* Fundo principal */
+  --cor-fundo-alt: #121820;      /* Fundo das seções alternadas */
+  --cor-superficie: #19222D;     /* Fundo dos cartões */
   --cor-texto: #AEB6C2;          /* Texto principal */
   --cor-texto-suave: #687483;    /* Textos secundários */
   --cor-principal: #D97736;      /* Laranja principal */
@@ -928,4 +928,79 @@ main > section:nth-of-type(even) {
   .botao:hover {
     transform: none !important;
   }
+}
+
+/* ---------- Textura orgânica do background ---------- */
+
+.apresentacao,
+.secao {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Linhas topográficas */
+.apresentacao::before,
+.secao::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 800' fill='none'%3E%3Cg stroke='%23F0B45A' stroke-width='1.3' opacity='.7'%3E%3Cpath d='M-100 180 C40 20 220 10 360 100 S590 250 760 130 S1050 -30 1500 130'/%3E%3Cpath d='M-100 220 C50 60 230 50 370 140 S600 290 780 170 S1070 10 1500 170'/%3E%3Cpath d='M-100 260 C60 100 240 90 380 180 S610 330 800 210 S1090 50 1500 210'/%3E%3Cpath d='M-100 300 C70 140 250 130 390 220 S620 370 820 250 S1110 90 1500 250'/%3E%3Cpath d='M-100 650 C100 490 270 510 420 620 S650 750 830 620 S1120 460 1500 620'/%3E%3Cpath d='M-100 690 C110 530 280 550 430 660 S660 790 850 660 S1140 500 1500 660'/%3E%3Cpath d='M-100 730 C120 570 290 590 440 700 S670 830 870 700 S1160 540 1500 700'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    opacity: 0.12;
+}
+
+/* Mais presença das linhas na apresentação inicial */
+.apresentacao::before {
+    opacity: 0.35;
+}
+
+/* ---------- Variação da direção do background ---------- */
+
+/* Espelha as linhas nas seções alternadas */
+main > section.secao:nth-of-type(even)::before {
+    transform: scaleX(-1);
+}
+
+/* Circuitos eletrônicos com caminhos curvos */
+.apresentacao::after,
+.secao::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 800' fill='none'%3E%3Cg stroke='%23D97736' stroke-width='1.5' stroke-linecap='round' opacity='.8'%3E%3Cpath d='M760 70 C820 70 820 120 880 120 H1020 C1070 120 1070 170 1120 170 H1320'/%3E%3Cpath d='M850 260 H970 C1030 260 1030 310 1090 310 H1300'/%3E%3Cpath d='M920 430 C980 430 980 380 1040 380 H1190 C1240 380 1240 430 1300 430'/%3E%3Cpath d='M1080 550 H1170 C1220 550 1220 600 1270 600 H1400'/%3E%3C/g%3E%3Cg fill='%23F0B45A'%3E%3Ccircle cx='880' cy='120' r='4'/%3E%3Ccircle cx='1120' cy='170' r='4'/%3E%3Ccircle cx='1090' cy='310' r='4'/%3E%3Ccircle cx='1040' cy='380' r='4'/%3E%3Ccircle cx='1270' cy='600' r='4'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: cover;
+
+    opacity: 0.20;
+}
+
+/* Mais destaque para os circuitos da apresentação */
+.apresentacao::after {
+    opacity: 0.35;
+}
+
+/* Inverte a direção dos circuitos nas seções alternadas */
+main > section.secao:nth-of-type(even)::after {
+    transform: rotate(180deg);
+}
+
+/* Intensidade dos circuitos */
+.secao::after {
+    opacity: 0.20;
+}
+
+.apresentacao::after {
+    opacity: 0.35;
 }
