@@ -288,6 +288,33 @@ a:hover {
   background-color: var(--cor-destaque);
 }
 
+/* Transição suave dos links */
+.menu a {
+    display: inline-flex;
+    transition: transform 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+.menu a:hover {
+    transform: translateY(-2px);
+}
+
+/* Transição suave do botão de idioma */
+#btnIdioma {
+    transition: transform 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+#btnIdioma:hover {
+    transform: translateY(-2px);
+}
+
+/* Também funciona na navegação por teclado */
+.menu a:focus-visible,
+#btnIdioma:focus-visible {
+    transform: translateY(-2px);
+}
+
 /* Botão de mudança de tema */
 #btnTema {
     min-width: 40px;
@@ -305,6 +332,15 @@ a:hover {
 #btnTema:hover {
     background: var(--cor-destaque);
     transform: translateY(-2px);
+}
+
+#btnTema i {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+#btnTema:hover i {
+    transform: rotate(20deg);
 }
 
 /* ---------- 5. Apresentação inicial ---------- */
@@ -539,6 +575,53 @@ main > section:nth-of-type(even) {
   border-color: var(--cor-destaque);
 }
 
+/* ---------- Habilidades ---------- */
+
+
+.grupo-habilidades {
+    margin-bottom: 2rem;
+}
+
+.grupo-habilidades h3 {
+    margin-bottom: 1rem;
+    color: var(--cor-branca);
+}
+
+.lista-habilidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.habilidade-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+
+    color: var(--cor-texto);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+/* Tamanho dos ícones */
+.habilidade-item i {
+    font-size: 1.6rem;
+}
+
+/* Efeito ao passar o mouse */
+.habilidade-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--cor-destaque);
+}
+
 
 /* ---------- 9. Projetos ---------- */
 
@@ -639,6 +722,13 @@ main > section:nth-of-type(even) {
   font-size: 0.9rem;
 }
 
+/* Ícones da seção contato */
+
+.rotulo-contato i {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+}
+
 .lista-contato a {
   font-size: 1rem;
   font-weight: 600;
@@ -669,7 +759,56 @@ main > section:nth-of-type(even) {
 }
 
 
-/* ---------- 12. Transição de entrada das seções ---------- */
+/* ---------- 12. Botão flutuante "voltar ao topo" ---------- */
+
+
+.voltar-topo {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    font-size: 1.2rem;
+    color: var(--cor-fundo);
+    background-color: var(--cor-destaque);
+
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease,
+        background-color 0.2s ease;
+}
+
+/* Exibe o botão após rolar a página */
+.voltar-topo.visivel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Efeito ao passar o mouse */
+.voltar-topo:hover {
+    color: var(--cor-fundo);
+    background-color: var(--cor-clara);
+}
+
+
+/* ---------- 13. Transição de entrada das seções ---------- */
 
 /* Esta classe é ativada pelo JavaScript quando o observador é iniciado. */
 .com-reveal main > section {
@@ -687,7 +826,7 @@ main > section:nth-of-type(even) {
 }
 
 
-/* ---------- 13. Responsividade ---------- */
+/* ---------- 14. Responsividade ---------- */
 
 
 /* Celulares: menu suspenso abaixo do cabeçalho. */
@@ -761,7 +900,7 @@ main > section:nth-of-type(even) {
   }
 }
 
-/* ---------- 14. Preferência por movimento reduzido ---------- */
+/* ---------- 15. Preferência por movimento reduzido ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -789,141 +928,4 @@ main > section:nth-of-type(even) {
   .botao:hover {
     transform: none !important;
   }
-}
-
-/* ---------- 15. Efeito flutuante na navegação e idioma ---------- */
-
-/* Transição suave dos links */
-.menu a {
-    display: inline-flex;
-    transition: transform 0.3s ease;
-}
-
-/* Efeito ao passar o mouse */
-.menu a:hover {
-    transform: translateY(-2px);
-}
-
-/* Transição suave do botão de idioma */
-#btnIdioma {
-    transition: transform 0.3s ease;
-}
-
-/* Efeito ao passar o mouse */
-#btnIdioma:hover {
-    transform: translateY(-2px);
-}
-
-/* Também funciona na navegação por teclado */
-.menu a:focus-visible,
-#btnIdioma:focus-visible {
-    transform: translateY(-2px);
-}
-
-/* ---------- Habilidades ---------- */
-
-.grupo-habilidades {
-    margin-bottom: 2rem;
-}
-
-.grupo-habilidades h3 {
-    margin-bottom: 1rem;
-    color: var(--cor-branca);
-}
-
-.lista-habilidades {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.habilidade-item {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.85rem 1rem;
-
-    background-color: var(--cor-superficie);
-    border: 1px solid var(--cor-borda);
-    border-radius: var(--raio);
-
-    color: var(--cor-texto);
-
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        background-color 0.3s ease;
-}
-
-/* Tamanho dos ícones */
-.habilidade-item i {
-    font-size: 1.6rem;
-}
-
-/* Efeito ao passar o mouse */
-.habilidade-item:hover {
-    transform: translateY(-3px);
-    border-color: var(--cor-destaque);
-}
-
-/* Ícones da seção contato */
-.rotulo-contato i {
-    margin-right: 0.5rem;
-    font-size: 1rem;
-}
-
-#btnTema i {
-    font-size: 1.2rem;
-    transition: transform 0.3s ease;
-}
-
-#btnTema:hover i {
-    transform: rotate(20deg);
-}
-
-/* ---------- Botão flutuante "voltar ao topo" ---------- */
-
-.voltar-topo {
-    position: fixed;
-    right: 1.25rem;
-    bottom: 1.25rem;
-    z-index: 20;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 48px;
-    height: 48px;
-
-    font-size: 1.2rem;
-    color: var(--cor-fundo);
-    background-color: var(--cor-destaque);
-
-    border-radius: 50%;
-    text-decoration: none;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(16px);
-
-    transition:
-        opacity 0.3s ease,
-        transform 0.3s ease,
-        visibility 0.3s ease,
-        background-color 0.2s ease;
-}
-
-/* Exibe o botão após rolar a página */
-.voltar-topo.visivel {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-/* Efeito ao passar o mouse */
-.voltar-topo:hover {
-    color: var(--cor-fundo);
-    background-color: var(--cor-clara);
 }
