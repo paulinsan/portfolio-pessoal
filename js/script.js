@@ -233,3 +233,105 @@ window.addEventListener("scroll", verificarRolagem);
 
 // Verifica a posição inicial ao carregar a página
 verificarRolagem();
+
+/* ---------- Janela flutuante (modal) dos projetos ---------- */
+
+(() => {
+
+    const grade = document.querySelector(".grade-projetos");
+    const modal = document.getElementById("modal-projeto");
+
+    // Se o modal não existir no HTML, não faz nada
+    if (!grade || !modal) return;
+
+    const corpo = modal.querySelector(".modal-corpo");
+    const botaoFechar = modal.querySelector(".modal-fechar");
+
+    let cardAtivo = null;
+    let timer;
+
+    // Abre o modal com os dados do card clicado
+    function abrirModal(card) {
+        clearTimeout(timer);
+        cardAtivo = card;
+
+        // Copia imagem e conteúdo do card (já no idioma atual)
+        const imagem = card.querySelector("img").cloneNode(true);
+        const conteudo = card.querySelector(".card-conteudo").cloneNode(true);
+        conteudo.querySelector("h3").id = "modal-titulo";
+        corpo.replaceChildren(imagem, conteudo);
+
+        modal.hidden = false;
+        document.body.classList.add("modal-aberto");
+
+        requestAnimationFrame(() => {
+            modal.classList.add("visivel");
+            botaoFechar.focus();
+        });
+    }
+
+    // Fecha o modal e devolve o foco ao card
+    function fecharModal() {
+        if (modal.hidden) return;
+
+        modal.classList.remove("visivel");
+        document.body.classList.remove("modal-aberto");
+
+        timer = setTimeout(() => {
+            modal.hidden = true;
+            corpo.replaceChildren();
+        }, 250);
+
+        if (cardAtivo) cardAtivo.focus();
+    }
+
+    // Deixa cada card clicável e acessível pelo teclado
+    grade.querySelectorAll(".card-projeto").forEach(card => {
+
+        card.tabIndex = 0;
+
+        card.addEventListener("click", evento => {
+            // Links "Código" e "Ver site" continuam abrindo direto
+            if (evento.target.closest("a")) return;
+            abrirModal(card);
+        });
+
+        card.addEventListener("keydown", evento => {
+            if (evento.target === card && (evento.key === "Enter" || evento.key === " ")) {
+                evento.preventDefault();
+                abrirModal(card);
+            }
+        });
+    });
+
+    // Fecha pelo botão X
+    botaoFechar.addEventListener("click", fecharModal);
+
+    // Fecha ao clicar no fundo escuro
+    modal.addEventListener("click", evento => {
+        if (evento.target === modal) fecharModal();
+    });
+
+    // Fecha com a tecla Esc
+    document.addEventListener("keydown", evento => {
+        if (evento.key === "Escape") fecharModal();
+    });
+
+    // Mantém o Tab dentro do modal enquanto ele está aberto
+    modal.addEventListener("keydown", evento => {
+        if (evento.key !== "Tab") return;
+
+        const focaveis = modal.querySelectorAll("button, a[href]");
+        const primeiro = focaveis[0];
+        const ultimo = focaveis[focaveis.length - 1];
+
+        if (evento.shiftKey && document.activeElement === primeiro) {
+            evento.preventDefault();
+            ultimo.focus();
+        } else if (!evento.shiftKey && document.activeElement === ultimo) {
+            evento.preventDefault();
+            primeiro.focus();
+        }
+    });
+
+})();

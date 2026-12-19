@@ -696,6 +696,95 @@ main > section:nth-of-type(even) {
   font-weight: 600;
 }
 
+.card-projeto {
+  cursor: pointer;
+}
+
+.card-projeto:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 4px;
+}
+
+body.modal-aberto {
+  overflow: hidden; /* trava a rolagem da página atrás do modal */
+}
+
+.modal-projeto {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(8, 12, 20, 0.75);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.modal-projeto[hidden] {
+  display: none;
+}
+
+.modal-projeto.visivel {
+  opacity: 1;
+}
+
+.modal-caixa {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--cor-superficie);
+  border: 1px solid rgba(240, 180, 90, 0.4);
+  border-radius: var(--raio);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.25s ease;
+}
+
+.modal-projeto.visivel .modal-caixa {
+  transform: none;
+}
+
+.modal-corpo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-fechar:hover {
+  color: #111;
+  background-color: var(--cor-destaque);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-projeto,
+  .modal-caixa {
+    transition: none;
+  }
+}
 
 /* ---------- 10. Contato ---------- */
 
